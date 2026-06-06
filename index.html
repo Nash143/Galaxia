@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Mi Galaxia de Recuerdos ✨ - Viaje Espacial</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "@supabase/supabase-js": "https://cdn.skypack.dev/@supabase/supabase-js@2"
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <audio id="musica-fondo" loop preload="auto">
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <canvas id="galaxia-canvas"></canvas>
+
+    <button id="btn-navegar" class="btn-flotante">🧭 Navegar</button>
+
+    <button id="btn-musica" class="asteroide-btn" title="Reproducir música espacial">
+        <span id="icono-musica">▶️</span>
+    </button>
+
+    <div id="navegacion-modal" class="modal oculto">
+        <div class="modal-contenido">
+            <h3>🧭 Diario de Navegación</h3>
+            <div id="lista-estrellas" class="lista-navegacion"></div>
+            <button id="btn-cerrar-navegacion">Cerrar Panel</button>
+        </div>
+    </div>
+
+    <div id="formulario-modal" class="modal oculto">
+        <div class="modal-contenido">
+            <h3>✨ Guardar un nuevo recuerdo</h3>
+            <form id="recuerdo-form">
+                <input type="text" id="titulo" placeholder="Título del recuerdo" required>
+                <input type="date" id="fecha" required>
+                <textarea id="descripcion" placeholder="Escribe tu historia aquí..." required></textarea>
+                <input type="file" id="imagen" accept="image/*" multiple required>
+                <div class="botones">
+                    <button type="submit" id="btn-guardar">🌠 Lanzar al espacio</button>
+                    <button type="button" id="btn-cerrar-form">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="visor-modal" class="modal oculto">
+        <div class="modal-contenido">
+            <span id="visor-fecha" class="fecha-tag">01/01/2026</span>
+            <h2 id="visor-titulo">Título del recuerdo</h2>
+            
+            <div id="visor-galeria" class="galeria-fotos"></div>
+            
+            <p id="visor-descripcion">Descripción del recuerdo...</p>
+            <button id="btn-cerrar-visor">Cerrar</button>
+        </div>
+    </div>
+
+    <div class="instruccion">
+        <span>✨ Haz clic en el NÚCLEO para añadir un recuerdo | Haz clic en una ESTRELLA para verlo ✨</span>
+    </div>
+
+    <div id="hover-tooltip" class="tooltip-espacial">
+        <span class="tooltip-star">⭐</span>
+        <span id="tooltip-texto" class="tooltip-text">Recuerdo</span>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

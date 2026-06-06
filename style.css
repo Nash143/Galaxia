@@ -1,0 +1,305 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Poppins', 'Arial', sans-serif;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center, #020210 0%, #000000 100%);
+    color: white;
+}
+
+#galaxia-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: block;
+    cursor: grab;
+}
+
+#galaxia-canvas:active {
+    cursor: grabbing;
+}
+
+/* --- BOTÓN DE MÚSICA (ASTEROIDE) --- */
+.asteroide-btn {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    z-index: 10;
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, #4b4b4b, #202020);
+    border: 2px solid #666;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    /* Forma asimétrica de roca espacial */
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    box-shadow: inset -5px -5px 10px rgba(0,0,0,0.6), 0 0 15px rgba(0, 240, 255, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    /* Gira continuamente */
+    animation: rotarAsteroide 12s linear infinite;
+}
+
+.asteroide-btn:hover {
+    box-shadow: inset -5px -5px 10px rgba(0,0,0,0.6), 0 0 25px rgba(0, 240, 255, 0.8);
+    filter: brightness(1.2);
+}
+
+/* Hacemos que el ícono gire al revés para que se mantenga de pie */
+#icono-musica {
+    animation: rotarAsteroideInverso 12s linear infinite;
+}
+
+@keyframes rotarAsteroide {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes rotarAsteroideInverso {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); }
+}
+
+/* Botón Navegar */
+#btn-navegar {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    z-index: 10;
+    background: rgba(10, 10, 30, 0.8);
+    color: white;
+    padding: 12px 20px;
+    border: 1px solid rgba(0, 240, 255, 0.4);
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+}
+#btn-navegar:hover {
+    background: rgba(20, 20, 50, 0.9);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+}
+
+/* Modales (Formulario y Visor) */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.3s ease;
+}
+
+.modal-contenido {
+    background: linear-gradient(135deg, rgba(20, 20, 40, 0.95), rgba(10, 10, 20, 0.95));
+    border: 1px solid rgba(121, 40, 202, 0.4);
+    padding: 35px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 0 40px rgba(121, 40, 202, 0.2), inset 0 0 20px rgba(255,255,255,0.05);
+}
+
+.modal-contenido h3, .modal-contenido h2 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #e0e0ff;
+}
+
+.oculto { display: none !important; }
+
+/* Formularios internos */
+form input, form textarea {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(121, 40, 202, 0.3);
+    color: white;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+form input:focus, form textarea:focus {
+    border-color: #ff0080;
+    box-shadow: 0 0 10px rgba(255, 0, 128, 0.2);
+}
+
+form textarea { resize: vertical; min-height: 100px; }
+
+form button, #btn-cerrar-visor, #btn-cerrar-navegacion {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+#btn-guardar { 
+    background: linear-gradient(45deg, #7928ca, #ff0080); 
+    color: white; 
+}
+
+#btn-guardar:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 6px 20px rgba(255, 0, 128, 0.5);
+}
+
+#btn-cerrar-form, #btn-cerrar-visor, #btn-cerrar-navegacion {
+    background: rgba(50, 50, 80, 0.8);
+    color: white;
+    margin-left: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+#btn-cerrar-form:hover, #btn-cerrar-visor:hover, #btn-cerrar-navegacion:hover { 
+    background: rgba(80, 80, 120, 0.9); 
+}
+
+.botones { display: flex; justify-content: center; gap: 15px; margin-top: 15px; }
+
+#btn-cerrar-visor, #btn-cerrar-navegacion {
+    display: block;
+    margin: 20px auto 0;
+    width: 50%;
+}
+
+/* Galería de fotos */
+.fecha-tag {
+    color: #ff0080;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: block;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.galeria-fotos {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin: 15px 0;
+    scroll-snap-type: x mandatory;
+}
+
+.galeria-fotos img {
+    height: 220px;
+    min-width: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    scroll-snap-align: center;
+}
+
+.galeria-fotos::-webkit-scrollbar { height: 8px; }
+.galeria-fotos::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.3); border-radius: 4px; }
+.galeria-fotos::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.4); border-radius: 4px; }
+
+/* Lista de Navegación */
+.lista-navegacion {
+    max-height: 350px;
+    overflow-y: auto;
+    margin-top: 20px;
+    padding-right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.item-navegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background 0.3s;
+}
+
+.item-navegacion:hover { background: rgba(255, 255, 255, 0.1); }
+
+.item-nombre { font-weight: bold; color: #e0e0ff; font-size: 1rem; }
+
+.btn-viajar {
+    background: linear-gradient(45deg, #00f0ff, #0055ff);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-viajar:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+}
+
+.lista-navegacion::-webkit-scrollbar { width: 6px; }
+.lista-navegacion::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.3); border-radius: 3px; }
+.lista-navegacion::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.4); border-radius: 3px; }
+
+/* Tooltips e Instrucciones */
+.instruccion {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    padding: 12px 24px;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.1);
+    pointer-events: none;
+}
+
+.tooltip-espacial {
+    position: absolute; 
+    pointer-events: none; 
+    opacity: 0; 
+    transition: opacity 0.2s; 
+    background: rgba(0,0,0,0.8); 
+    padding: 8px 15px; 
+    border-radius: 8px; 
+    color: white; 
+    top: 10%; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    z-index: 100; 
+    text-align: center; 
+    font-size: 1.1rem; 
+    text-shadow: 0 0 10px rgba(0,255,255,0.5); 
+    border: 1px solid rgba(0,255,255,0.3);
+    backdrop-filter: blur(5px);
+}
